@@ -1,0 +1,72 @@
+$ python agent.py --version v1
+{
+  "version": "v1",
+  "planner": "local-extractive-planner",
+  "tokens_estimated": true,
+  "trace_sink": "file:results/capture-v1.bin",
+  "conversation_id": "mintguard-demo-20261227",
+  "stats": {
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tool_errors": 2,
+    "input_tokens": 7491,
+    "output_tokens": 27,
+    "per_turn_input": [
+      60,
+      1811,
+      1836,
+      1863,
+      1921
+    ],
+    "total_tokens": 7518,
+    "latency_s": 0.085
+  },
+  "result": {
+    "verdict": "AVOID",
+    "flags": [
+      "asks to connect wallet on mint page",
+      "no full contract address published",
+      "no liquidity / sell path mentioned",
+      "redeem fee unknown"
+    ],
+    "fee": null
+  }
+}
+
+$ python agent.py --version v2
+{
+  "version": "v2",
+  "planner": "local-extractive-planner",
+  "tokens_estimated": true,
+  "trace_sink": "file:results/capture-v2.bin",
+  "conversation_id": "mintguard-demo-20261227",
+  "stats": {
+    "model_calls": 4,
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "input_tokens": 1310,
+    "output_tokens": 23,
+    "per_turn_input": [
+      60,
+      376,
+      399,
+      475
+    ],
+    "total_tokens": 1333,
+    "latency_s": 0.017
+  },
+  "result": {
+    "verdict": "AVOID",
+    "flags": [
+      "asks to connect wallet on mint page",
+      "no full contract address published",
+      "no liquidity / sell path mentioned",
+      "redeem fee is 0.005 BNB (mint is not free to exit)"
+    ],
+    "fee": {
+      "fee": 0.005,
+      "unit": "BNB",
+      "raw": "0,005"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "planner": "local-extractive-planner",
+  "tokens_estimated": true,
+  "trace_sink": "sentry-cloud",
+  "conversation_id": "mintguard-demo-20261227",
+  "stats": {
+    "model_calls": 5,
+    "tool_calls": 4,
+    "tool_errors": 2,
+    "input_tokens": 7491,
+    "output_tokens": 27,
+    "per_turn_input": [
+      60,
+      1811,
+      1836,
+      1863,
+      1921
+    ],
+    "total_tokens": 7518,
+    "latency_s": 0.426
+  },
+  "result": {
+    "verdict": "AVOID",
+    "flags": [
+      "asks to connect wallet on mint page",
+      "no full contract address published",
+      "no liquidity / sell path mentioned",
+      "redeem fee unknown"
+    ],
+    "fee": null
+  }
+}
