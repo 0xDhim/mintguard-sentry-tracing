@@ -1,4 +1,12 @@
-# MintGuard — tracing a free-mint screening agent with Sentry
+# MintGuard — screen free-mint announcements for wallet-drainer red flags
+
+[![tests](https://github.com/Dhims97/mintguard-sentry-tracing/actions/workflows/tests.yml/badge.svg)](https://github.com/Dhims97/mintguard-sentry-tracing/actions/workflows/tests.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Free-mint posts are a common wallet-drainer lure: connect first, read the
+contract later, discover the redeem fee last. MintGuard reads the
+announcement before you connect anything and reports the red flags it
+finds. It never connects a wallet and never asks for a seed phrase.
 
 MintGuard screens a "free mint" announcement for wallet-drainer red flags
 (connect-wallet asks, unpublished contract, no sell path, hidden redeem
@@ -60,3 +68,12 @@ Raw outputs: `results/run-v1.json`, `results/run-v2.json`,
 The trace-shape tests run the real SDK against a file transport and assert
 the emitted spans: v1 = 1 `gen_ai.invoke_agent`, 5 `gen_ai.chat`,
 4 `gen_ai.execute_tool`, 2 error spans; v2 = 1 / 4 / 3 / 0.
+
+## Contributing
+
+New red-flag patterns and fee formats are welcome. See
+[CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
